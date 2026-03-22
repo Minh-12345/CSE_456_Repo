@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!--
+  FRAGMENT: Thanh điều hướng chung dùng lại ở tất cả các trang
+  Cách dùng: <div th:replace="~{fragments/navbar :: navbar(activeMenu='dashboard')}"></div>
+-->
+<nav th:fragment="navbar(activeMenu)"
+     class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+    <div class="container-fluid">
+
+        <!-- Logo / Tên trường -->
+        <a class="navbar-brand fw-bold" th:href="@{/dashboard}">
+            🎓 StudentMS
+        </a>
+
+        <!-- Nút toggle cho mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu chính -->
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${activeMenu == 'dashboard'} ? 'active fw-bold' : ''"
+                       th:href="@{/dashboard}">
+                        📊 Tổng quan
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${activeMenu == 'students'} ? 'active fw-bold' : ''"
+                       th:href="@{/students}">
+                        👨‍🎓 Sinh viên
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${activeMenu == 'departments'} ? 'active fw-bold' : ''"
+                       th:href="@{/departments}">
+                        🏫 Khoa / Ngành
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Nút thêm nhanh -->
+            <a th:href="@{/students/new}" class="btn btn-light btn-sm me-3">
+                ➕ Thêm sinh viên
+            </a>
+
+            <!-- Thông tin người dùng đăng nhập -->
+            <div class="d-flex align-items-center gap-2" sec:authorize="isAuthenticated()">
+                <span class="text-white opacity-75 small">
+                    👤 <strong sec:authentication="name">username</strong>
+                    <span class="badge bg-light text-primary ms-1"
+                          sec:authorize="hasRole('ADMIN')">Admin</span>
+                    <span class="badge bg-light text-secondary ms-1"
+                          sec:authorize="hasRole('USER') and !hasRole('ADMIN')">User</span>
+                </span>
+                <form th:action="@{/logout}" method="post" class="d-inline mb-0">
+                    <button type="submit" class="btn btn-outline-light btn-sm">
+                        🚪 Đăng xuất
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

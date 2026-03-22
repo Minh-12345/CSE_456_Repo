@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - StudentMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+            max-width: 420px;
+            width: 100%;
+        }
+        .login-header {
+            background: #0d6efd;
+            border-radius: 16px 16px 0 0;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        .login-header h1 { font-size: 1.8rem; font-weight: 700; margin: 0; }
+        .login-header p  { margin: 0.3rem 0 0; opacity: 0.85; font-size: 0.9rem; }
+        .login-body { padding: 2rem; }
+        .form-control:focus { border-color: #0d6efd; box-shadow: 0 0 0 .2rem rgba(13,110,253,.2); }
+        .btn-login { background: #0d6efd; border: none; font-weight: 600; padding: .6rem; font-size: 1rem; }
+        .btn-login:hover { background: #0a58ca; }
+        .hint-box {
+            background: #f0f6ff;
+            border: 1px solid #cfe2ff;
+            border-radius: 8px;
+            padding: .75rem 1rem;
+            font-size: .82rem;
+            color: #084298;
+        }
+        .hint-box code {
+            background: #dbeafe;
+            border-radius: 4px;
+            padding: 1px 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card card mx-3">
+
+    <!-- Header -->
+    <div class="login-header">
+        <div style="font-size:2.5rem;">🎓</div>
+        <h1>StudentMS</h1>
+        <p>Hệ thống Quản lý Sinh viên</p>
+    </div>
+
+    <!-- Body -->
+    <div class="login-body">
+
+        <!-- Thông báo đăng nhập thất bại -->
+        <div th:if="${param.error}"
+             class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+            <span>⚠️</span>
+            <div>Tên đăng nhập hoặc mật khẩu <strong>không đúng</strong>. Vui lòng thử lại.</div>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Thông báo đăng xuất thành công -->
+        <div th:if="${param.logout}"
+             class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+            <span>✅</span>
+            <div>Bạn đã <strong>đăng xuất</strong> thành công.</div>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Form đăng nhập -->
+        <form th:action="@{/login}" method="post">
+
+            <!-- CSRF token (Spring Security tự thêm, Thymeleaf hỗ trợ sẵn) -->
+
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold">Tên đăng nhập</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       class="form-control form-control-lg"
+                       placeholder="Nhập tên đăng nhập"
+                       autofocus
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label fw-semibold">Mật khẩu</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="form-control form-control-lg"
+                       placeholder="Nhập mật khẩu"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-login w-100 btn-lg">
+                🔐 Đăng Nhập
+            </button>
+        </form>
+
+        <!-- Gợi ý tài khoản mặc định -->
+        <div class="hint-box mt-4">
+            <div class="fw-semibold mb-1">📋 Tài khoản mặc định:</div>
+            <div>Admin — <code>admin</code> / <code>admin123</code></div>
+            <div>User &nbsp;— <code>user</code> / <code>user123</code></div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

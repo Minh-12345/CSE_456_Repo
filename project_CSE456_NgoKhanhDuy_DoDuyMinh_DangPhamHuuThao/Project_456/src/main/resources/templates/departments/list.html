@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Khoa - StudentMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style> body { background-color: #f5f7fa; } </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar('departments')}"></div>
+
+<div class="container py-4" style="max-width: 900px;">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">🏫 Quản Lý Khoa / Ngành</h4>
+        <a th:href="@{/departments/new}" class="btn btn-success">➕ Thêm khoa mới</a>
+    </div>
+
+    <!-- Thông báo -->
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-success">
+                <tr>
+                    <th>#</th>
+                    <th>Mã khoa</th>
+                    <th>Tên khoa</th>
+                    <th>Mô tả</th>
+                    <th class="text-center">SV trong khoa</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="dept, stat : ${departments}">
+                    <td th:text="${stat.count}"></td>
+                    <td><span class="badge bg-primary" th:text="${dept.code}"></span></td>
+                    <td class="fw-semibold" th:text="${dept.name}"></td>
+                    <td class="text-muted small" th:text="${dept.description != null ? dept.description : '—'}"></td>
+                    <td class="text-center">
+                        <!-- Lấy số lượng sinh viên từ map deptCounts -->
+                        <span class="badge bg-info text-dark"
+                              th:text="${deptCounts[dept.id]}">0</span>
+                    </td>
+                    <td class="text-center">
+                        <a th:href="@{/departments/edit/{id}(id=${dept.id})}"
+                           class="btn btn-outline-warning btn-sm">✏️ Sửa</a>
+                        <a th:href="@{/departments/delete/{id}(id=${dept.id})}"
+                           class="btn btn-outline-danger btn-sm"
+                           onclick="return confirm('Xoá khoa này? (cần đảm bảo không còn sinh viên thuộc khoa)')">
+                            🗑️ Xoá
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(departments)}">
+                    <td colspan="6" class="text-center text-muted py-4">Chưa có khoa nào. Hãy thêm khoa đầu tiên!</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-white text-muted small">
+            Tổng: <strong th:text="${departments.size()}">0</strong> khoa
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
